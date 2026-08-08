@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-utilisateurs
+      author: moi
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            tableExists:
+              tableName: utilisateurs
+              schemaName: nsm_sch
+      changes:
+        - createTable:
+            tableName: utilisateurs
+            schemaName: nsm_sch
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: nom
+                  type: VARCHAR(100)
+                  nullable: false
+              - column:
+                  name: prenom
+                  type: VARCHAR(100)
+                  nullable: false
+              - column:
+                  name: email
+                  type: TEXT
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: password
+                  type: TEXT
+                  constraints:
+                    nullable: false
